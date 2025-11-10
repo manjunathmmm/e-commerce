@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>Admin Panel</title></head>
+<body>
+  <h1>Add Product</h1>
+  <form id="addForm">
+    <input placeholder="Name" id="name"><br>
+    <input placeholder="Price" id="price" type="number"><br>
+    <input placeholder="Description" id="desc"><br>
+    <input placeholder="Stock" id="stock" type="number"><br>
+    <button type="submit">Add</button>
+  </form>
+
+  <script>
+    document.getElementById("addForm").addEventListener("submit", e => {
+      e.preventDefault();
+      fetch("http://localhost:5000/products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer ADMIN_TOKEN" },
+        body: JSON.stringify({
+          name: name.value,
+          price: price.value,
+          description: desc.value,
+          stock: stock.value
+        })
+      }).then(() => alert("Product Added"));
+    });
+  </script>
+</body>
+</html>
